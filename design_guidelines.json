@@ -1,0 +1,107 @@
+{
+  "theme": "LIGHT",
+  "archetype": "5 (Jewel & Luxury) - Adapted for Light Theme",
+  "brand_essence": "Tradition Meets Technology",
+  "colors": {
+    "primary": "#13549d",
+    "secondary": "#14ac84",
+    "accent_gold": "#d4af37",
+    "background": "#ffffff",
+    "surface": "#f8fafc",
+    "surface_glass": "bg-white/70 backdrop-blur-xl border border-white/40",
+    "text": {
+      "main": "#0a1128",
+      "muted": "#475569",
+      "inverse": "#ffffff"
+    },
+    "gradients": {
+      "brand": "bg-gradient-to-r from-[#13549d] to-[#14ac84]",
+      "gold": "bg-gradient-to-r from-[#bf953f] via-[#fcf6ba] to-[#b38728]"
+    }
+  },
+  "typography": {
+    "heading_font": "'Bookman Old Style', 'Playfair Display', serif",
+    "body_font": "'Outfit', 'Manrope', sans-serif",
+    "hierarchy": {
+      "h1": "text-5xl md:text-6xl lg:text-7xl tracking-tighter font-serif text-[#13549d]",
+      "h2": "text-3xl md:text-4xl tracking-tight font-serif text-[#0a1128]",
+      "h3": "text-xl md:text-2xl font-serif text-[#0a1128]",
+      "body": "text-base md:text-lg leading-relaxed font-sans text-[#475569]",
+      "overline": "text-sm uppercase tracking-[0.2em] font-sans font-semibold text-[#14ac84]"
+    }
+  },
+  "layout": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_spacing": "py-20 md:py-32",
+    "grid_strategy": "Tetris Grid for high impact (marketing visuals), Control Room Grid for structured features (App showcase)",
+    "card_padding": "p-8 md:p-10"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#14ac84] text-white hover:bg-[#108c6a] transition-colors rounded-full px-8 py-3 font-medium flex items-center gap-2",
+      "secondary": "bg-white text-[#13549d] border border-[#13549d]/20 hover:border-[#13549d] transition-colors rounded-full px-8 py-3 font-medium flex items-center gap-2"
+    },
+    "cards": "bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow duration-300",
+    "navigation": "fixed w-full top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/50"
+  },
+  "motion": {
+    "hover": "transition-all duration-300 ease-in-out",
+    "scroll_reveal": "framer-motion initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}",
+    "micro_interactions": "hover:-translate-y-1 hover:shadow-lg"
+  },
+  "media": {
+    "hero": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/40ce7729-8a54-425f-ba4c-66bd40e1dec3/images/7f9b2e07329bc6d612c082c5ddd0c6e801fa3a63f1c7a419846672cfea6359c2.png",
+      "description": "Abstract luxurious 3D waves with royal blue, emerald green, and bright metallic gold accents. Best for the main hero section background behind the app mockup."
+    },
+    "app_mockup_placeholder": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/40ce7729-8a54-425f-ba4c-66bd40e1dec3/images/4561c0f2aec8eca117ab09193c1f42b2fe6d28dbab6d7a6eff29d8ce5124ec3c.png",
+      "description": "A sleek modern smartphone on a dark blue velvet podium with gold accent lighting."
+    },
+    "tradition_tech_bg": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/40ce7729-8a54-425f-ba4c-66bd40e1dec3/images/d1ccdade5218522c92ad6d3c955529ec91400e2cef307f8fc46ffffee164e028.png",
+      "description": "Minimalist pristine white marble texture with gold kintsugi veins. Use as background for the 'About Us' or 'Tradition Meets Technology' section."
+    },
+    "jewelry_displays": [
+      {
+        "url": "https://images.unsplash.com/photo-1758995115475-7b7d6eb060ba?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzJ8MHwxfHNlYXJjaHwzfHxnb2xkJTIwamV3ZWxyeSUyMGFydGlzYW58ZW58MHx8fHwxNzc2MTYxMjA5fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Rows of ornate gold rings. Great for 'Browse Designs' feature."
+      },
+      {
+        "url": "https://images.pexels.com/photos/30276932/pexels-photo-30276932.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Close-up of Indian bride with traditional gold jewelry. Great for representing the end-consumer experience."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1758995115857-2de1eb6283d0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwxfHxlbGVnYW50JTIwaW5kaWFuJTIwZ29sZCUyMGpld2Vscnl8ZW58MHx8fHwxNzc2MTYxMjA5fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Gold necklace and earrings. Great for 'Custom Orders' feature."
+      }
+    ],
+    "testimonials": [
+      {
+        "url": "https://images.unsplash.com/photo-1623594675959-02360202d4d6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMHNtaWxpbmd8ZW58MHx8fHwxNzc2MTYxMjA5fDA&ixlib=rb-4.1.0&q=85",
+        "name": "Priya S.",
+        "role": "Custom Order Client"
+      },
+      {
+        "url": "https://images.pexels.com/photos/17582358/pexels-photo-17582358.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "name": "Rajesh K.",
+        "role": "Master Artisan"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install framer-motion, lucide-react, and @phosphor-icons/react before starting the implementation.",
+    "Import Bookman Old Style (or use a close Google Font fallback like Playfair Display) for headings and Outfit for body text.",
+    "The primary brand colors are deep blue (#13549d) and emerald green (#14ac84). Use the blue for headings and trust-building elements, and use emerald green for CTAs and highlights.",
+    "Do NOT use pure black. Use #0a1128 (a very deep blue-black) for main text.",
+    "For the Hero Section, create an overlapping composition with the provided 'app_mockup_placeholder' phone image on top of the 'hero' abstract background or a gradient shape. Include App Store and Google Play buttons (use placeholders but style them properly).",
+    "About Us Section: Emphasize 'Tradition Meets Technology'. Use the 'tradition_tech_bg' (kintsugi marble) as a subtle section background.",
+    "Features Section: Use a 'Bento Grid' layout. Represent features like 'Browse Designs', 'Find Workers', 'Custom Orders', 'Order Tracking', and 'Chat with Artisans'. Use the 'jewelry_displays' images for feature cards.",
+    "How It Works: Create a step-by-step visual flow using icons and connected lines or numbered cards.",
+    "App Screenshots: Use a carousel to display placeholders for app screens.",
+    "Testimonials: Use the provided portraits. Design clean, floating cards with subtle shadows.",
+    "Download CTA Footer: Use the brand gradient (blue to green) as the background for the final CTA block to drive downloads.",
+    "Ensure ALL interactive elements (buttons, links, inputs) have 'data-testid' attributes (e.g., data-testid='hero-download-btn').",
+    "For icons, use Phosphor Icons (@phosphor-icons/react) with a 'duotone' or 'light' weight, styling them in gold (#d4af37) or primary blue (#13549d)."
+  ]
+}
