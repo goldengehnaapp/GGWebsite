@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { Apple, Play, ArrowDown, Star, Users, Shield } from 'lucide-react';
 
 const HERO_JEWELRY = 'https://images.unsplash.com/photo-1601121141499-17ae80afc03a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjBnb2xkJTIwbmVja2xhY2UlMjBqZXdlbHJ5JTIwYXJ0aXNhbiUyMGNyYWZ0c21hbnNoaXAlMjBlbGVnYW50fGVufDB8fHx8MTc3NjE2MjkwM3ww&ixlib=rb-4.1.0&q=85';
-const HERO_BG = 'https://images.unsplash.com/photo-1620763050100-37e7074ff710?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTZ8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBnb2xkJTIwc2F0aW4lMjBzaWxrJTIwZmFicmljJTIwdGV4dHVyZSUyMGVsZWdhbnR8ZW58MHx8fHwxNzc2MTYzMTM5fDA&ixlib=rb-4.1.0&q=85';
 
 const stats = [
   { icon: Users, value: '50,000+', label: 'Active Users' },
@@ -18,19 +17,49 @@ export default function HeroSection() {
       data-testid="hero-section"
       className="relative min-h-screen flex items-center overflow-hidden pt-20"
     >
-      {/* Background - luxury gold satin texture */}
+      {/* Professional designed background */}
       <div className="absolute inset-0 z-0">
-        <img
-          src={HERO_BG}
-          alt=""
-          className="w-full h-full object-cover"
+        {/* Base: soft warm ivory */}
+        <div className="absolute inset-0 bg-[#fdfaf5]" />
+
+        {/* Large decorative gold arc — top right */}
+        <div
+          className="absolute -top-[200px] -right-[200px] w-[800px] h-[800px] rounded-full opacity-[0.07]"
+          style={{ border: '80px solid #d4af37' }}
         />
-        {/* Soft overlay for readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/92 via-white/85 to-white/50" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-white/30" />
-        {/* Subtle gold decorative accents */}
-        <div className="absolute top-20 right-[15%] w-[500px] h-[500px] rounded-full bg-[#d4af37]/6 blur-[100px]" />
-        <div className="absolute bottom-10 left-[5%] w-[350px] h-[350px] rounded-full bg-[#13549d]/4 blur-[80px]" />
+
+        {/* Smaller accent circle — left */}
+        <div
+          className="absolute top-[60%] -left-[100px] w-[400px] h-[400px] rounded-full opacity-[0.05]"
+          style={{ border: '50px solid #13549d' }}
+        />
+
+        {/* Thin gold diagonal line */}
+        <div
+          className="absolute top-0 left-[30%] w-px h-full opacity-[0.08]"
+          style={{ background: 'linear-gradient(to bottom, transparent, #d4af37 30%, #d4af37 70%, transparent)' }}
+        />
+
+        {/* Another thin line */}
+        <div
+          className="absolute top-0 left-[32%] w-px h-full opacity-[0.04]"
+          style={{ background: 'linear-gradient(to bottom, transparent, #d4af37 40%, #d4af37 60%, transparent)' }}
+        />
+
+        {/* Soft radial glow behind jewelry image area */}
+        <div className="absolute top-[10%] right-[5%] w-[600px] h-[600px] rounded-full bg-[#d4af37]/[0.04] blur-[80px]" />
+
+        {/* Subtle dot pattern overlay */}
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage: 'radial-gradient(circle, #d4af37 0.8px, transparent 0.8px)',
+            backgroundSize: '32px 32px',
+          }}
+        />
+
+        {/* Bottom fade to white for smooth section transition */}
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
@@ -77,7 +106,7 @@ export default function HeroSection() {
               "Crafted in Gold, Delivered with Trust"
             </p>
 
-            {/* App Store Buttons - Professional white style */}
+            {/* App Store Buttons */}
             <div className="flex flex-wrap gap-3 mb-10">
               <a
                 href="#"
@@ -107,7 +136,7 @@ export default function HeroSection() {
             <div data-testid="hero-stats" className="flex items-center gap-6 md:gap-8">
               {stats.map((stat) => (
                 <div key={stat.label} className="flex items-center gap-2">
-                  <div className="w-9 h-9 rounded-lg bg-white/80 border border-slate-100 flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-100 shadow-sm flex items-center justify-center">
                     <stat.icon className="w-4 h-4 text-[#13549d]" />
                   </div>
                   <div>
@@ -127,22 +156,26 @@ export default function HeroSection() {
             className="relative flex justify-center lg:justify-end"
           >
             <div className="relative">
-              {/* Gold glow behind image */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] md:w-[420px] md:h-[420px] rounded-full bg-gradient-to-br from-[#d4af37]/20 via-[#d4af37]/10 to-[#14ac84]/5 blur-3xl" />
-              
+              {/* Decorative ring behind image */}
+              <div
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] md:w-[460px] md:h-[460px] rounded-full opacity-[0.08]"
+                style={{ border: '2px solid #d4af37' }}
+              />
+              <div
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[370px] h-[370px] md:w-[500px] md:h-[500px] rounded-full opacity-[0.05]"
+                style={{ border: '1px solid #d4af37' }}
+              />
+
               {/* Main jewelry image */}
-              <div className="relative z-10 w-[300px] md:w-[380px] lg:w-[440px] h-[340px] md:h-[420px] lg:h-[480px] rounded-3xl overflow-hidden shadow-2xl shadow-[#0a1128]/15 gg-float">
+              <div className="relative z-10 w-[300px] md:w-[380px] lg:w-[440px] h-[340px] md:h-[420px] lg:h-[480px] rounded-3xl overflow-hidden shadow-2xl shadow-[#0a1128]/10 gg-float">
                 <img
                   data-testid="hero-jewelry-image"
                   src={HERO_JEWELRY}
                   alt="Exquisite Gold Jewellery"
                   className="w-full h-full object-cover"
                 />
-                {/* Subtle overlay for depth */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a1128]/30 via-transparent to-transparent" />
-                
-                {/* Gold border accent */}
-                <div className="absolute inset-0 rounded-3xl border border-[#d4af37]/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a1128]/25 via-transparent to-transparent" />
+                <div className="absolute inset-0 rounded-3xl border border-[#d4af37]/15" />
               </div>
 
               {/* Floating badges */}
