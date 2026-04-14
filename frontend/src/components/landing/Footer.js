@@ -32,7 +32,9 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-5">
-              <GGLogo size={42} />
+              <div className="w-[44px] h-[44px] rounded-xl bg-white/90 p-1.5 flex items-center justify-center">
+                <GGLogo size={32} className="" />
+              </div>
               <div>
                 <span className="font-serif font-bold text-lg tracking-tight block leading-tight">
                   GOLDEN GEHNA

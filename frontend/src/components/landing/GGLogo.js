@@ -10,7 +10,12 @@ export default function GGLogo({ size = 40, className = '' }) {
       width={size}
       height={size}
       className={`object-contain ${className}`}
-      style={{ width: size, height: size }}
+      style={{
+        width: size,
+        height: size,
+        mixBlendMode: 'multiply',
+        background: 'transparent',
+      }}
     />
   );
 }

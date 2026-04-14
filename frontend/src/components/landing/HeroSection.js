@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Apple, Play, ArrowDown, Star, Users, Shield } from 'lucide-react';
 
 const HERO_JEWELRY = 'https://images.unsplash.com/photo-1601121141499-17ae80afc03a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjBnb2xkJTIwbmVja2xhY2UlMjBqZXdlbHJ5JTIwYXJ0aXNhbiUyMGNyYWZ0c21hbnNoaXAlMjBlbGVnYW50fGVufDB8fHx8MTc3NjE2MjkwM3ww&ixlib=rb-4.1.0&q=85';
+const HERO_BG = 'https://images.unsplash.com/photo-1620763050100-37e7074ff710?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTZ8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBnb2xkJTIwc2F0aW4lMjBzaWxrJTIwZmFicmljJTIwdGV4dHVyZSUyMGVsZWdhbnR8ZW58MHx8fHwxNzc2MTYzMTM5fDA&ixlib=rb-4.1.0&q=85';
 
 const stats = [
   { icon: Users, value: '50,000+', label: 'Active Users' },
@@ -17,13 +18,19 @@ export default function HeroSection() {
       data-testid="hero-section"
       className="relative min-h-screen flex items-center overflow-hidden pt-20"
     >
-      {/* Background - warm cream/gold gradient */}
+      {/* Background - luxury gold satin texture */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#faf7f0] via-[#f5f0e6] to-[#eee8d9]" />
-        {/* Subtle gold decorative circles */}
-        <div className="absolute top-20 right-[20%] w-[500px] h-[500px] rounded-full bg-[#d4af37]/5 blur-[100px]" />
-        <div className="absolute bottom-10 left-[10%] w-[400px] h-[400px] rounded-full bg-[#13549d]/5 blur-[80px]" />
-        <div className="absolute top-[40%] right-[40%] w-[300px] h-[300px] rounded-full bg-[#14ac84]/4 blur-[60px]" />
+        <img
+          src={HERO_BG}
+          alt=""
+          className="w-full h-full object-cover"
+        />
+        {/* Soft overlay for readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-white/92 via-white/85 to-white/50" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-white/30" />
+        {/* Subtle gold decorative accents */}
+        <div className="absolute top-20 right-[15%] w-[500px] h-[500px] rounded-full bg-[#d4af37]/6 blur-[100px]" />
+        <div className="absolute bottom-10 left-[5%] w-[350px] h-[350px] rounded-full bg-[#13549d]/4 blur-[80px]" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
