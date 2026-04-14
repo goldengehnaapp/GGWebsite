@@ -2,12 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import GGLogo from './GGLogo';
 
 const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Features', href: '#features' },
   { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Screenshots', href: '#screenshots' },
   { label: 'Testimonials', href: '#testimonials' },
 ];
 
@@ -37,9 +37,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <a href="#hero" data-testid="navbar-logo" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#13549d] to-[#14ac84] flex items-center justify-center">
-              <span className="text-white font-bold text-lg font-serif">G</span>
-            </div>
+            <GGLogo size={42} />
             <div className="flex flex-col">
               <span className="text-[#0a1128] font-serif font-bold text-lg leading-tight tracking-tight">
                 GOLDEN GEHNA

@@ -1,12 +1,12 @@
 import React from 'react';
 import { Heart, Mail, MapPin, Phone } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import GGLogo from './GGLogo';
 
 const footerLinks = {
   Product: [
     { label: 'Features', href: '#features' },
     { label: 'How It Works', href: '#how-it-works' },
-    { label: 'App Preview', href: '#screenshots' },
     { label: 'Download', href: '#download' },
   ],
   Company: [
@@ -32,9 +32,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#13549d] to-[#14ac84] flex items-center justify-center">
-                <span className="text-white font-bold text-lg font-serif">G</span>
-              </div>
+              <GGLogo size={42} />
               <div>
                 <span className="font-serif font-bold text-lg tracking-tight block leading-tight">
                   GOLDEN GEHNA
