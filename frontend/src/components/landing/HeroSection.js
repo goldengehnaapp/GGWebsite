@@ -99,7 +99,7 @@ export default function HeroSection() {
             </div>
 
             {/* Stats Row */}
-            <div className="flex items-center gap-6 md:gap-8">
+            <div data-testid="hero-stats" className="flex items-center gap-6 md:gap-8">
               {stats.map((stat) => (
                 <div key={stat.label} className="flex items-center gap-2">
                   <div className="w-9 h-9 rounded-lg bg-[#13549d]/5 flex items-center justify-center">

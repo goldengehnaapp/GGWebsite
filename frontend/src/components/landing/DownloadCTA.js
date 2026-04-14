@@ -6,7 +6,7 @@ export default function DownloadCTA() {
   return (
     <section
       id="download"
-      data-testid="download-section"
+      data-testid="download-cta-section"
       className="py-20 md:py-28 relative overflow-hidden"
     >
       {/* Gradient Background */}
