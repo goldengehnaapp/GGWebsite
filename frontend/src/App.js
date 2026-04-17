@@ -8,6 +8,11 @@ import HowItWorksSection from "@/components/landing/HowItWorksSection";
 import TestimonialsSection from "@/components/landing/TestimonialsSection";
 import DownloadCTA from "@/components/landing/DownloadCTA";
 import Footer from "@/components/landing/Footer";
+import BlogPage from "@/components/landing/BlogPage";
+import BlogPostPage from "@/components/landing/BlogPostPage";
+import AdminLogin from "@/components/admin/AdminLogin";
+import AdminDashboard from "@/components/admin/AdminDashboard";
+import BlogEditor from "@/components/admin/BlogEditor";
 
 const LandingPage = () => {
   return (
@@ -29,6 +34,12 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/blog" element={<BlogPage />} />
+        <Route path="/blog/:id" element={<BlogPostPage />} />
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Route path="/admin/blog/new" element={<BlogEditor />} />
+        <Route path="/admin/blog/:id/edit" element={<BlogEditor />} />
       </Routes>
     </BrowserRouter>
   );

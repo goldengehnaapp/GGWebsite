@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import GGLogo from './GGLogo';
@@ -9,6 +10,7 @@ const navLinks = [
   { label: 'Features', href: '#features' },
   { label: 'How It Works', href: '#how-it-works' },
   { label: 'Testimonials', href: '#testimonials' },
+  { label: 'Blog', href: '/blog' },
 ];
 
 export default function Navbar() {
@@ -36,7 +38,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <a href="#hero" data-testid="navbar-logo" className="flex items-center gap-3 group">
+          <Link to="/" data-testid="navbar-logo" className="flex items-center gap-3 group">
             <GGLogo size={42} />
             <div className="flex flex-col">
               <span className="text-[#0a1128] font-serif font-bold text-lg leading-tight tracking-tight">
@@ -46,19 +48,30 @@ export default function Navbar() {
                 Crafted in Gold
               </span>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Links */}
           <div className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                data-testid={`nav-link-${link.label.toLowerCase().replace(/\s/g, '-')}`}
-                className="text-sm font-medium text-[#475569] hover:text-[#13549d] transition-colors duration-300 gg-underline"
-              >
-                {link.label}
-              </a>
+              link.href.startsWith('/') ? (
+                <Link
+                  key={link.label}
+                  to={link.href}
+                  data-testid={`nav-link-${link.label.toLowerCase().replace(/\s/g, '-')}`}
+                  className="text-sm font-medium text-[#475569] hover:text-[#13549d] transition-colors duration-300 gg-underline"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  data-testid={`nav-link-${link.label.toLowerCase().replace(/\s/g, '-')}`}
+                  className="text-sm font-medium text-[#475569] hover:text-[#13549d] transition-colors duration-300 gg-underline"
+                >
+                  {link.label}
+                </a>
+              )
             ))}
           </div>
 
@@ -99,14 +112,25 @@ export default function Navbar() {
           >
             <div className="px-4 py-4 flex flex-col gap-2">
               {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="text-sm font-medium text-[#475569] hover:text-[#13549d] px-3 py-2.5 rounded-lg hover:bg-slate-50 transition-colors"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {link.label}
-                </a>
+                link.href.startsWith('/') ? (
+                  <Link
+                    key={link.label}
+                    to={link.href}
+                    className="text-sm font-medium text-[#475569] hover:text-[#13549d] px-3 py-2.5 rounded-lg hover:bg-slate-50 transition-colors"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className="text-sm font-medium text-[#475569] hover:text-[#13549d] px-3 py-2.5 rounded-lg hover:bg-slate-50 transition-colors"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {link.label}
+                  </a>
+                )
               ))}
               <a
                 href="#download"
