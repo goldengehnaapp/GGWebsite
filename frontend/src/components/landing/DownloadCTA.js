@@ -77,7 +77,7 @@ export default function DownloadCTA() {
 
           {/* Trust note */}
           <p className="text-xs text-white/50 font-medium tracking-wider uppercase">
-            Free to Download &middot; Trusted by 50,000+ Users &middot; 4.8 Stars
+            Free to Download &middot; Available on iOS & Android
           </p>
         </motion.div>
       </div>

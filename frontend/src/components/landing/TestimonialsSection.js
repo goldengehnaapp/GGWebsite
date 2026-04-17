@@ -121,7 +121,8 @@ export default function TestimonialsSection() {
           ))}
         </div>
 
-        {/* Social Proof Bar */}
+        {/* Social Proof Bar - hidden until real data available */}
+        {/*
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -140,6 +141,7 @@ export default function TestimonialsSection() {
             </div>
           ))}
         </motion.div>
+        */}
       </div>
     </section>
   );

@@ -132,8 +132,8 @@ export default function HeroSection() {
               </a>
             </div>
 
-            {/* Stats Row */}
-            <div data-testid="hero-stats" className="flex items-center gap-6 md:gap-8">
+            {/* Stats Row - hidden until real data available */}
+            {/* <div data-testid="hero-stats" className="flex items-center gap-6 md:gap-8">
               {stats.map((stat) => (
                 <div key={stat.label} className="flex items-center gap-2">
                   <div className="w-9 h-9 rounded-lg bg-white border border-slate-100 shadow-sm flex items-center justify-center">
@@ -145,7 +145,7 @@ export default function HeroSection() {
                   </div>
                 </div>
               ))}
-            </div>
+            </div> */}
           </motion.div>
 
           {/* Right - Gold Jewelry Image */}
