@@ -61,7 +61,7 @@ export default function Footer() {
               </a>
               <span className="flex items-center gap-2 text-sm text-white/50">
                 <MapPin className="w-4 h-4" />
-                Mumbai, India
+                Vijayawada, Andhra Pradesh, India
               </span>
             </div>
           </div>
@@ -92,7 +92,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-white/40">
-            &copy; {new Date().getFullYear()} Golden Gehna. All rights reserved.
+            &copy; {new Date().getFullYear()} Golden Gehna Private Limited. All rights reserved.
           </p>
           <p className="text-xs text-white/40 flex items-center gap-1">
             Made with <Heart className="w-3 h-3 text-[#d4af37] fill-[#d4af37]" /> in India
