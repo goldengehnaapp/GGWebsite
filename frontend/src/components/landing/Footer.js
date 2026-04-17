@@ -53,11 +53,11 @@ export default function Footer() {
             <div className="flex flex-col gap-2">
               <a href="#" className="flex items-center gap-2 text-sm text-white/50 hover:text-[#14ac84] transition-colors">
                 <Mail className="w-4 h-4" />
-                hello@goldengehna.com
+                goldengehnaofficial@gmail.com
               </a>
               <a href="#" className="flex items-center gap-2 text-sm text-white/50 hover:text-[#14ac84] transition-colors">
                 <Phone className="w-4 h-4" />
-                +91 98765 43210
+                +91-8639044628
               </a>
               <span className="flex items-center gap-2 text-sm text-white/50">
                 <MapPin className="w-4 h-4" />
