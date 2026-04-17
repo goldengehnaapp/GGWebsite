@@ -17,16 +17,20 @@ Build a beautiful landing page for the Golden Gehna Mobile Application. Golden G
 
 ## What's Been Implemented (Dec 2025)
 - [x] Fixed sticky navbar with mobile hamburger menu
-- [x] Hero section with background image, phone mockup, floating badges, app store buttons, stats
+- [x] Hero section with designed background, jewelry image, floating badges, app store buttons, stats
 - [x] About Us section with brand story, Vision/Mission cards, 4 value cards
 - [x] Features bento grid (Browse Designs, Find Workers, Custom Orders, Order Tracking, Chat, Quality Assured)
 - [x] How It Works 4-step process
-- [x] App Screenshots carousel with phone frames
 - [x] Testimonials section with 3 cards + social proof stats
 - [x] Download CTA with brand gradient and gold shimmer text
 - [x] Footer with links, contact info, copyright
-- [x] Framer-motion scroll animations
-- [x] All sections fully responsive
+- [x] Blog listing page at /blog with published articles
+- [x] Individual blog post page at /blog/:id
+- [x] Admin CMS login at /admin/login (goldengehnaofficial@gmail.com / GG@2026ks)
+- [x] Admin dashboard at /admin/dashboard with stats + article management
+- [x] Blog editor (create/edit) with headline, subtitle, images, URL, description, draft/publish
+- [x] JWT authentication with admin seeding
+- [x] Blog CRUD APIs (public + admin-protected)
 
 ## Prioritized Backlog
 ### P0 (Done)
