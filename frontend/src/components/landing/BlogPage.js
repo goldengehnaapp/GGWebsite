@@ -9,6 +9,17 @@ import Footer from './Footer';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
+function convertImageUrl(url) {
+  if (!url) return url;
+  const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  if (driveMatch) return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+  const driveMatch2 = url.match(/drive\.google\.com\/open\?id=([^&]+)/);
+  if (driveMatch2) return `https://lh3.googleusercontent.com/d/${driveMatch2[1]}`;
+  const driveMatch3 = url.match(/drive\.google\.com\/uc\?.*id=([^&]+)/);
+  if (driveMatch3) return `https://lh3.googleusercontent.com/d/${driveMatch3[1]}`;
+  return url;
+}
+
 export default function BlogPage() {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -82,11 +93,12 @@ export default function BlogPage() {
                   >
                     {/* Image */}
                     {blog.images && blog.images.length > 0 ? (
-                      <div className="aspect-[16/10] overflow-hidden">
+                      <div className="aspect-[16/10] overflow-hidden bg-[#f8fafc]">
                         <img
-                          src={blog.images[0]}
+                          src={convertImageUrl(blog.images[0])}
                           alt={blog.title}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          onError={(e) => { e.target.style.display = 'none'; e.target.parentElement.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#13549d]/10 to-[#14ac84]/10"><span class="font-serif text-4xl font-bold text-[#13549d]/20">GG</span></div>'; }}
                         />
                       </div>
                     ) : (

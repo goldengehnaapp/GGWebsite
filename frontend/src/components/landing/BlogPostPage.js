@@ -7,6 +7,17 @@ import Footer from './Footer';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
+function convertImageUrl(url) {
+  if (!url) return url;
+  const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  if (driveMatch) return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+  const driveMatch2 = url.match(/drive\.google\.com\/open\?id=([^&]+)/);
+  if (driveMatch2) return `https://lh3.googleusercontent.com/d/${driveMatch2[1]}`;
+  const driveMatch3 = url.match(/drive\.google\.com\/uc\?.*id=([^&]+)/);
+  if (driveMatch3) return `https://lh3.googleusercontent.com/d/${driveMatch3[1]}`;
+  return url;
+}
+
 export default function BlogPostPage() {
   const { id } = useParams();
   const [blog, setBlog] = useState(null);
@@ -94,8 +105,13 @@ export default function BlogPostPage() {
 
           {/* Featured Image */}
           {blog.images && blog.images.length > 0 && (
-            <div className="mb-10 rounded-2xl overflow-hidden">
-              <img src={blog.images[0]} alt={blog.title} className="w-full h-auto object-cover" />
+            <div className="mb-10 rounded-2xl overflow-hidden bg-[#f8fafc]">
+              <img
+                src={convertImageUrl(blog.images[0])}
+                alt={blog.title}
+                className="w-full h-auto object-cover"
+                onError={(e) => { e.target.style.display = 'none'; }}
+              />
             </div>
           )}
 
@@ -114,8 +130,13 @@ export default function BlogPostPage() {
           {blog.images && blog.images.length > 1 && (
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
               {blog.images.slice(1).map((img, i) => (
-                <div key={i} className="rounded-xl overflow-hidden">
-                  <img src={img} alt={`${blog.title} - ${i + 2}`} className="w-full h-auto object-cover" />
+                <div key={i} className="rounded-xl overflow-hidden bg-[#f8fafc]">
+                  <img
+                    src={convertImageUrl(img)}
+                    alt={`${blog.title} - ${i + 2}`}
+                    className="w-full h-auto object-cover"
+                    onError={(e) => { e.target.style.display = 'none'; }}
+                  />
                 </div>
               ))}
             </div>

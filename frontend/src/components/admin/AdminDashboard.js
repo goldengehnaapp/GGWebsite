@@ -7,6 +7,17 @@ import GGLogo from '../landing/GGLogo';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
+function convertImageUrl(url) {
+  if (!url) return url;
+  const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  if (driveMatch) return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+  const driveMatch2 = url.match(/drive\.google\.com\/open\?id=([^&]+)/);
+  if (driveMatch2) return `https://lh3.googleusercontent.com/d/${driveMatch2[1]}`;
+  const driveMatch3 = url.match(/drive\.google\.com\/uc\?.*id=([^&]+)/);
+  if (driveMatch3) return `https://lh3.googleusercontent.com/d/${driveMatch3[1]}`;
+  return url;
+}
+
 function getAuthHeaders() {
   const token = localStorage.getItem('gg_admin_token');
   return { Authorization: `Bearer ${token}` };
@@ -182,7 +193,7 @@ export default function AdminDashboard() {
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
                           {blog.images && blog.images[0] ? (
-                            <img src={blog.images[0]} alt="" className="w-10 h-10 rounded-lg object-cover flex-shrink-0" />
+                            <img src={convertImageUrl(blog.images[0])} alt="" className="w-10 h-10 rounded-lg object-cover flex-shrink-0" />
                           ) : (
                             <div className="w-10 h-10 rounded-lg bg-[#13549d]/5 flex items-center justify-center flex-shrink-0">
                               <FileText className="w-4 h-4 text-[#13549d]" />

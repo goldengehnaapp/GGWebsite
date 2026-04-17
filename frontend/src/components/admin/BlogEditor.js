@@ -9,6 +9,20 @@ import GGLogo from '../landing/GGLogo';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
+function convertImageUrl(url) {
+  if (!url) return url;
+  // Google Drive: /file/d/FILE_ID/view → direct image
+  const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  if (driveMatch) return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+  // Google Drive: open?id=FILE_ID
+  const driveMatch2 = url.match(/drive\.google\.com\/open\?id=([^&]+)/);
+  if (driveMatch2) return `https://lh3.googleusercontent.com/d/${driveMatch2[1]}`;
+  // Google Drive: uc?id=FILE_ID
+  const driveMatch3 = url.match(/drive\.google\.com\/uc\?.*id=([^&]+)/);
+  if (driveMatch3) return `https://lh3.googleusercontent.com/d/${driveMatch3[1]}`;
+  return url;
+}
+
 function getAuthHeaders() {
   const token = localStorage.getItem('gg_admin_token');
   return { Authorization: `Bearer ${token}` };
@@ -49,7 +63,7 @@ export default function BlogEditor() {
 
   const addImage = () => {
     if (imageUrl.trim()) {
-      setImages([...images, imageUrl.trim()]);
+      setImages([...images, convertImageUrl(imageUrl.trim())]);
       setImageUrl('');
     }
   };
